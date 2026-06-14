@@ -94,7 +94,10 @@ class VetControllerTests {
 		ResultActions actions = mockMvc.perform(get("/vets").accept(MediaType.APPLICATION_JSON))
 			.andExpect(status().isOk());
 		actions.andExpect(content().contentType(MediaType.APPLICATION_JSON))
-			.andExpect(jsonPath("$.vetList[0].id").value(1));
+			.andExpect(jsonPath("$[0].id").value(1))
+			.andExpect(jsonPath("$[0].firstName").value("James"))
+			.andExpect(jsonPath("$[0].lastName").value("Carter"))
+			.andExpect(jsonPath("$[1].specialties[0]").value("radiology"));
 	}
 
 }

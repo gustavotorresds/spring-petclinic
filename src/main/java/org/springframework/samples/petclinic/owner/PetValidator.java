@@ -35,10 +35,12 @@ public class PetValidator implements Validator {
 
 	@Override
 	public void validate(Object obj, Errors errors) {
-		Pet pet = (Pet) obj;
-		String name = pet.getName();
+		if (!(obj instanceof Pet pet)) {
+			throw new IllegalArgumentException("Object must be of type Pet");
+		}
+
 		// name validation
-		if (!StringUtils.hasText(name)) {
+		if (!StringUtils.hasText(pet.getName())) {
 			errors.rejectValue("name", REQUIRED, REQUIRED);
 		}
 
